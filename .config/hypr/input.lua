@@ -11,7 +11,7 @@ hl.config({
     follow_mouse = 1,
     sensitivity = 0,
     accel_profile = "adaptive",
-    --force_no_accel = true,
+    force_no_accel = true,
     numlock_by_default = true,
     touchpad = {
       natural_scroll = true,
