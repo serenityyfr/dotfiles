@@ -2,13 +2,10 @@
 {
     "layer": "top",
     "position": "top",
-<<<<<<< HEAD
     //"output": "eDP-1",
     "height": 20,
-=======
     "output": "eDP-1",
 //"height": 20,
->>>>>>> 946b1ba (icons)
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
     "modules-left": [
