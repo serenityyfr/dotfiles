@@ -2,20 +2,22 @@
 {
     "layer": "top",
     "position": "top",
+<<<<<<< HEAD
     //"output": "eDP-1",
     "height": 20,
+=======
+    "output": "eDP-1",
+//"height": 20,
+>>>>>>> 946b1ba (icons)
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
-
     "modules-left": [
         "clock",
         "tray"
     ],
-
     "modules-center": [
         "hyprland/workspaces"
     ],
-
     "modules-right": [
         //"network",
         "cpu",
@@ -23,35 +25,34 @@
         "temperature",
         "battery"
     ],
-
-     "hyprland/workspaces": {
-         "disable-scroll": true,
-         "all-outputs": true,
-         "warp-on-scroll": false,
-         "format": "{name}: {icon}",
-         "format-icons": {
-             "1": "",
-             "2": "",
-             "3": "󰈹",
-             "4": "",
-             "5": "",
-             "6": "",
-             "7": "",
-             "8": "",
-             "9": "󰈹",
-             "10": "",
-             "urgent": "",
-             "focused": "",
-             "default": ""
-         }
-     },
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}: {icon}",
+        "format-icons": {
+            "1": "",
+            "2": "",
+            "3": "󰈹",
+            "4": "",
+            "5": "",
+            "6": "",
+            "7": "",
+            "8": "",
+            "9": "󰈹",
+            "10": "",
+            "urgent": "",
+            "focused": "",
+            "default": ""
+        }
+    },
     "tray": {
         "icon-size": 21,
-        "spacing": 10
-        // "icons": {
-        //   "blueman": "bluetooth",
-        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-        // }
+        "spacing": 10,
+        "icons": {
+            "nm-applet": "/home/serenityy/dotfiles/.config/waybar/icons/icons_nm-applet.png",
+            "discord_status_icon_1": "/home/serenityy/dotfiles/.config/waybar/icons/icons_discord.png"
+        }
     },
     "clock": {
         "timezone": "Europe/Prague",
@@ -65,7 +66,6 @@
     },
     "memory": {
         "format": "{}% "
-    }
     },
     "network": {
         "format-linked": "{ifname} (No IP) 󰊗",
