@@ -18,3 +18,9 @@ hl.config({
     },
   },
 })
+
+hl.device({
+  name = "synps/2-synaptics-touchpad",
+  enabled = true,
+  sensitivity = -1,
+})
