@@ -20,5 +20,5 @@ hl.monitor({
   mode = "preffered",
   position = "auto",
   transform = 0,
-  scale = 1,
+  scale = 1.33,
 })
