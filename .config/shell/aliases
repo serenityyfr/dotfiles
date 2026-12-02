@@ -8,9 +8,10 @@ alias ll='ls -lah --color=auto'
 alias c='clear'
 alias n='nvim'
 alias ff='fastfetch'
-alias mrd='rm -rd'
+alias mrd='rm -rdf'
 
 alias cat='bat'
+alias dk='docker'
 
 alias g='git'
 alias grm='git rm' 
