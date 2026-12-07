@@ -2,6 +2,7 @@ hl.window_rule({
   name="rule_wallpaper",
   match = { class = "waypaper" },
   float = true,
+  no_anim = true,
 })
 
 hl.window_rule({
