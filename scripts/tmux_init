@@ -13,13 +13,10 @@ SESSION_NAME="main"
 if ! tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
     tmux new-session -d -s "$SESSION_NAME"
 
-    # main window
+    # gdb & main working windows
     tmux rename-window -t "$SESSION_NAME" "term"
-
-    # gdb window
     tmux new-window -t "$SESSION_NAME:1" -n "gdb"
 
-    # neovim window
     tmux new-window -t "$SESSION_NAME:9" -n "nvim"
     tmux send-keys -t "$SESSION_NAME:9" "nvim" C-m
 
