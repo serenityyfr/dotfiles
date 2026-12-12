@@ -1,7 +1,37 @@
+# Based on the Linux kernel's .clang-format
 BasedOnStyle: LLVM
+Language: Cpp
+
 IndentWidth: 8
+TabWidth: 8
 UseTab: Always
-BreakBeforeBraces: Linux
+ContinuationIndentWidth: 8
 ColumnLimit: 80
+
+# K&R braces: function braces on their own line, everything else attached
+BreakBeforeBraces: Linux
+
+# Keep things on separate lines
 AllowShortIfStatementsOnASingleLine: false
 AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortCaseLabelsOnASingleLine: false
+
+# case labels line up with switch; goto labels are not indented
+IndentCaseLabels: false
+IndentGotoLabels: false
+
+# char *p, not char* p
+PointerAlignment: Right
+SpaceBeforeParens: ControlStatements
+SpacesBeforeTrailingComments: 1
+
+AlignAfterOpenBracket: Align
+AlignOperands: true
+AlignEscapedNewlines: Left
+AlignTrailingComments: true
+
+BreakBeforeBinaryOperators: None
+BreakStringLiterals: false
+MaxEmptyLinesToKeep: 1
+SortIncludes: false
