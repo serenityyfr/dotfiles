@@ -19,6 +19,9 @@ if !tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
             tmux split-window -h
             tmux select-pane -t 1
             tmux split-window -v
+
+            tmux new-window -t "$SESSION_NAME" -n btop
+
             sleep 0.3
             tmux send-keys -t "$SESSION_NAME.0" nmtui C-m
             tmux send-keys -t "$SESSION_NAME.2" bluetui C-m
