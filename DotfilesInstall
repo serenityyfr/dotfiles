@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "==> Installing Dependencies (pacman)"
+dependencies=(
+    git
+    stow
+    fastfetch
+    foot
+    hyprland
+    neovim
+    rofi
+    tmux
+    waybar
+    wiremix
+    zsh
+    zsh-completions
+    zsh-syntax-highlighting
+)
+
+dependencies_aur=(
+    waypaper
+)
+
+sudo pacman -S --needed --noconfirm "${dependencies[@]}"
+echo "==> Dependencies (pacman): done"
+echo
+
+echo "==> Installing Dependencies (aur)"
+if ! command -v yay >/dev/null 2>&1; then
+    echo "Error: yay not found. Install yay first of skip AUR packages" >&2
+    exit 1
+fi
+yay -S --needed "${dependencies_aur[@]}"
+echo "==> Dependencies (aur): done"
+echo
+
+
+echo "==> Backing up Existing Config"
+dotfiles_dir="$HOME/dotfiles"
+backup_dir="$HOME/dotfiles.bak"
+
+files=(
+    .bashrc
+    .bash_profile
+    .zshrc
+    .config/fastfetch
+    .config/hypr
+    .config/nvim
+    .config/rofi
+    .config/shell
+    .config/starship.toml
+    .config/swaync
+    .config/tmux
+    .config/waybar
+    .config/waypaper
+    .config/wiremix
+)
+
+
+if [ -e "$dotfiles_dir" ] || [ -L "$dotfiles_dir" ]; then
+    if [ -e "$backup_dir" ] || [ -L "$backup_dir" ]; then
+        read -r -p "$backup_dir exists. Overwrite? [y/N] " answer
+        [[ "$answer" =~ ^[Yy]$ ]] || { echo "Aborting."; exit 1; }
+        rm -rf "$backup_dir"
+    fi
+    mv "$dotfiles_dir" "$backup_dir"
+else
+    if [ -e "$backup_dir" ] || [ -L "$backup_dir" ]; then
+        read -r -p "$backup_dir exists. Overwrite? [y/N] " answer
+        [[ "$answer" =~ ^[Yy]$ ]] || { echo "Aborting."; exit 1; }
+        rm -rf "$backup_dir"
+    fi
+    mkdir -p "$backup_dir"
+fi
+
+for f in "${files[@]}"; do
+    if [ -e "$HOME/$f" ] || [ -L "$HOME/$f" ]; then
+        mkdir -p "$(dirname "$backup_dir/$f")"
+        mv "$HOME/$f" "$backup_dir/$f"
+    fi
+done
+echo "==> Backup complete ($backup_dir)"
+echo
+
+echo "==> Cloning and Stowing Dotfiles"
+git clone git@github.com:serenityyfr/dotfiles.git "$dotfiles_dir"
+cd "$dotfiles_dir"
+stow .
+cd "$HOME"
+echo "==> Done. Stowed from $dotfiles_dir"
