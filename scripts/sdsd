@@ -6,35 +6,40 @@ if [[ -n $TMUX ]]; then
     exit 1
 fi
 
-SESSION_NAME="system_overview"
+session="system_overview"
+main_window_name="overview"
+w="$session:$main_window_name"
 
-if !tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
-    tmux new-session -d -s "$SESSION_NAME"
+if ! tmux has-session -t "$session" 2>/dev/null; then
+    tmux new-session -d -s "$session" -n "$main_window_name"
 
-    tmux set-option -t "$SESSION_NAME" status off
-    tmux rename-window -t "$SESSION_NAME" "overview"
+    #tmux set-option -t "$session" status off
 
-    case $HOSTNAME in
-        "laptop")
-            tmux split-window -h
-            tmux select-pane -t 1
-            tmux split-window -v
+    setup="${HOST:-${HOSTNAME:-}}"
 
-            tmux new-window -t "$SESSION_NAME" -n btop
+    case "$setup" in
+        laptop)
+            tmux split-window -h -t "$w"
+            tmux split-window -v -t "$w.{right}"
 
-            sleep 0.3
-            tmux send-keys -t "$SESSION_NAME.0" nmtui C-m
-            tmux send-keys -t "$SESSION_NAME.2" bluetui C-m
-            tmux send-keys -t "$SESSION_NAME.1" wiremix C-m
+            tmux send-keys -t "$w.{left}" nmtui C-m
+            tmux send-keys -t "$w.{top-right}" wiremix C-m
+            tmux send-keys -t "$w.{bottom-right}" bluetui C-m
+
+            tmux new-window -t "$session" -n btop
+            tmux send-keys -t "$session:btop" btop C-m
             ;;
-
-        "desktop")
-            tmux split-window -h
-            sleep 0.3
-            tmux send-keys -t "$SESSION_NAME.0" wiremix C-m
-            tmux send-keys -t "$SESSION_NAME.1" btop C-m
+        desktop)
+            tmux split-window -v -t "$w"
+            tmux send-keys -t "$w.{top}" wiremix C-m
+            tmux send-keys -t "$w.{bottom}" btop C-m
+            ;;
+        *)
+            echo "unknown host: $setup" >&2
             ;;
     esac
+
+    tmux select-window -t "$w"
 fi
 
-tmux attach-session -t "$SESSION_NAME"
+tmux attach-session -t "$session"
