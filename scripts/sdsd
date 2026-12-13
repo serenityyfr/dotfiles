@@ -18,7 +18,7 @@ if ! tmux has-session -t "$session" 2>/dev/null; then
     setup="${HOST:-${HOSTNAME:-}}"
 
     case "$setup" in
-        laptop)
+        notebook)
             tmux split-window -h -t "$w"
             tmux split-window -v -t "$w.{right}"
 
