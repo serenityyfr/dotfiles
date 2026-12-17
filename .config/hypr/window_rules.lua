@@ -21,7 +21,7 @@ hl.layer_rule({
 
 hl.window_rule({
   name="rule_reading",
-  match = { title = "zathura" },
+  match = { class = "zathura" },
   float = true,
   dim_around = true,
   size = {1600, 900}
