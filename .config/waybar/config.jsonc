@@ -2,10 +2,8 @@
 {
     "layer": "top",
     "position": "top",
-    //"output": "eDP-1",
-    "height": 20,
-    "output": "eDP-1",
-//"height": 20,
+    //"output": "HDMI-A-1",
+    //"height": 20,
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
     "modules-left": [
