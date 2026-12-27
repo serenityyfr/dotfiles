@@ -59,7 +59,6 @@ hl.workspace_rule({
   workspace = 6,
   --monitor = "eDP-1",
   monitor = "HDMI-A-1",
-  default = true,
 
   layout = "master",
   layout_opts = {
@@ -72,8 +71,6 @@ hl.workspace_rule({
 hl.workspace_rule({
   workspace = 7,
   --monitor = "eDP-1",
-  monitor = "HDMI-A-1",
-  default = true,
 
   layout = "master",
   layout_opts = {
@@ -87,7 +84,6 @@ hl.workspace_rule({
   workspace = 8,
   --monitor = "eDP-1",
   monitor = "HDMI-A-1",
-  default = true,
 
   layout = "master",
   layout_opts = {
@@ -101,7 +97,6 @@ hl.workspace_rule({
   workspace = 9,
   --monitor = "eDP-1",
   monitor = "HDMI-A-1",
-  default = true,
 
   layout = "master",
   layout_opts = {
@@ -125,4 +120,3 @@ hl.workspace_rule({
     focus_master_on_close = true,
   }
 })
-
