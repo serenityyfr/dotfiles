@@ -71,6 +71,7 @@ hl.workspace_rule({
 hl.workspace_rule({
   workspace = 7,
   --monitor = "eDP-1",
+  monitor = "HDMI-A-1",
 
   layout = "master",
   layout_opts = {
