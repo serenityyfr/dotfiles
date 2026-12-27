@@ -2,4 +2,4 @@
 
 
 ## Todo
-- [ ] Make hypr/workspace_rules appropriate for both PCs
+- [ ] Make `hypr/workspace_rules` appropriate for both PCs
